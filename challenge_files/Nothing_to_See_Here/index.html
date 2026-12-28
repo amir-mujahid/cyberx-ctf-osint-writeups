@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexora Systems scheduled maintenance notice">
+    <title>Service Status | Nexora Systems</title>
+    <style>
+        :root {
+            --background: #0f172a;
+            --panel: #182337;
+            --border: #334155;
+            --text: #f1f5f9;
+            --muted: #a4b2c5;
+            --accent: #fbbf24;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        header, footer {
+            max-width: 960px;
+            margin: auto;
+            padding: 24px;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+        .brand { font-weight: 750; letter-spacing: 2px; }
+        .badge { color: var(--accent); font-size: 14px; }
+        main { max-width: 760px; margin: 64px auto; padding: 24px; }
+        .hero { text-align: center; margin-bottom: 36px; }
+        .symbol {
+            display: grid;
+            place-items: center;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            font-size: 30px;
+            color: var(--accent);
+            background: var(--panel);
+        }
+        h1 { font-size: clamp(32px, 6vw, 48px); margin: 0 0 16px; }
+        h2 { font-size: 18px; margin: 0 0 18px; }
+        p { line-height: 1.7; color: var(--muted); }
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .service {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .service:last-child { border-bottom: 0; }
+        .operational { color: #86efac; }
+        .maintenance { color: var(--accent); }
+        .small { font-size: 13px; color: var(--muted); }
+        footer { border-top: 1px solid var(--border); text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="brand">NEXORA SYSTEMS</span>
+        <span class="badge">&#9679; Scheduled maintenance</span>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="symbol" aria-hidden="true">&#9881;</div>
+            <h1>We'll be back soon.</h1>
+            <p>Our website is temporarily unavailable while we perform
+                scheduled maintenance and routine service improvements.</p>
+        </section>
+        <!-- Service overview: static fallback for the maintenance window. -->
+        <section class="panel" aria-labelledby="status-heading">
+            <h2 id="status-heading">Service overview</h2>
+            <div class="service">
+                <span>Public website</span>
+                <span class="maintenance">Maintenance</span>
+            </div>
+            <div class="service">
+                <span>Documentation</span>
+                <span class="operational">Operational</span>
+            </div>
+            <!-- Deployment checklist: maintenance template approved.
+                 Temporary verification token: cyberx{n0th1ng_1s_truly_h1dd3n}
+                 TODO: remove temporary token before production release. -->
+            <div class="service">
+                <span>Customer portal</span>
+                <span class="maintenance">Maintenance</span>
+            </div>
+            <div class="service">
+                <span>Status page</span>
+                <span class="operational">Operational</span>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Maintenance notice</h2>
+            <p>During this period, some services may be temporarily unavailable.
+                No action is required on your part. Thank you for your patience.</p>
+            <p class="small">Reference: NX-MNT-026</p>
+        </section>
+        <p class="small" id="local-time"></p>
+    </main>
+    <footer>
+        <p class="small">&copy; <span id="year">2026</span> Nexora Systems.
+            All rights reserved.</p>
+    </footer>
+    <script>
+        // Display local time without contacting any external service.
+        const clock = document.getElementById('local-time');
+        const year = document.getElementById('year');
+        function updateClock() {
+            const now = new Date();
+            clock.textContent = 'Your local time: ' + now.toLocaleTimeString();
+            year.textContent = now.getFullYear();
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

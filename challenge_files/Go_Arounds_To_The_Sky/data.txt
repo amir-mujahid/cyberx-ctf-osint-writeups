@@ -1,0 +1,7 @@
+# capture-log fragment, recovered from a radio club's Raspberry Pi
+# logged by : club station, grid KO33ov  (the callsign is shared with other stations on the network)
+# when      : the first local evening after the element set below was issued (station clock = Minsk local time)
+# pass      : came up from the south-south-east, climbed past 60 deg, went down due north
+# verdict   : the only time that evening anyone graded this bird "Good" from that grid square
+1 A1093U 26227CF  26347.14299812  .00007618  00000-0  37449-3 0  9992
+2 A1093  97.4378  55.4176 0002518 212.8827 147.2251 15.18309962 10981
